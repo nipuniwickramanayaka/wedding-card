@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- COVER -->
+<section id="cover">
+  <svg class="cover-ring" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width=".8">
+      <circle cx="100" cy="100" r="98" stroke-width="1.1"/><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="30"/>
+    </g>
+  </svg>
+  <svg class="mandala" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width=".65">
+      <circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="55"/>
+      <g id="petals"></g>
+    </g>
+  </svg>
+  <div class="cover-text">
+    <p class="small">The Wedding Of</p>
+    <span class="diamond"></span>
+    <h1 class="script"><span data-c="bride"></span> &amp; <span data-c="groom"></span></h1>
+    <p class="date" data-c="displayDate"></p>
+    <button id="openBtn" class="btn">Open Invitation</button>
+  </div>
+</section>
+
+<button id="musicBtn" class="music" aria-label="Music" hidden>♪</button>
+<canvas id="petalCanvas"></canvas>
+
+<main id="card">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-over">
+      <p class="small light">The Wedding Of</p>
+      <h1 class="script light big"><span data-c="bride"></span> &amp; <span data-c="groom"></span></h1>
+      <p class="light" data-c="displayDate"></p>
+      <div class="scroll">scroll ↓</div>
+    </div>
+  </section>
+
+  <!-- BLESSING -->
+  <section class="sec center reveal">
+    <h2 class="cinzel" data-c="blessing"></h2>
+    <p class="small" data-c="invitationText"></p>
+    <span class="diamond"></span>
+    <h2 class="script"><span data-c="bride"></span> &amp; <span data-c="groom"></span></h2>
+    <div class="parents">
+      <div><small>Daughter of</small><br><span data-c="brideParents"></span></div>
+      <div><small>Son of</small><br><span data-c="groomParents"></span></div>
+    </div>
+    <div class="datebox">
+      <span id="dMonth"></span><b id="dDay"></b><span id="dYear"></span>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="sec reveal">
+    <p class="small center">Our Story</p>
+    <h2 class="serif center">Together Forever</h2>
+    <div id="story" class="timeline"></div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="sec center reveal">
+    <p class="small">The big day awaits</p>
+    <h2 class="serif">Counting Down</h2>
+    <div class="count" id="count">
+      <div><b id="cd">0</b><span>Days</span></div>
+      <div><b id="ch">0</b><span>Hours</span></div>
+      <div><b id="cm">0</b><span>Mins</span></div>
+      <div><b id="cs">0</b><span>Secs</span></div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="sec center reveal">
+    <p class="small">Wedding Events</p>
+    <h2 class="serif">Celebrate With Us</h2>
+    <div id="events"></div>
+    <button class="btn dark" id="saveDate">📅 Save the Date</button>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="sec center reveal">
+    <p class="small">Our Moments</p>
+    <h2 class="serif">Our Gallery</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="sec center reveal">
+    <p class="small">The Setting</p>
+    <h2 class="serif">Wedding Venue</h2>
+    <p class="venue"><b data-c="venueName"></b><br><span data-c="venueCity"></span></p>
+    <iframe id="map" loading="lazy" title="map"></iframe>
+    <a id="mapBtn" class="btn dark" target="_blank" rel="noopener">📍 View on Map</a>
+  </section>
+
+  <!-- RSVP -->
+  <section class="sec center reveal">
+    <p class="small">Kindly Reply</p>
+    <h2 class="serif">Will You Join Us?</h2>
+    <p class="muted">Please let us know if you can make it. Kindly respond by <b data-c="rsvpDeadline"></b></p>
+    <form id="rsvp">
+      <input name="name" placeholder="Full Name" required>
+      <select name="attend">
+        <option>Joyfully accepts</option>
+        <option>Regretfully declines</option>
+      </select>
+      <input name="guests" type="number" min="1" max="10" value="1" placeholder="Number of guests">
+      <textarea name="msg" rows="3" placeholder="A message for the couple (optional)"></textarea>
+      <button class="btn dark" type="submit">Send via WhatsApp</button>
+    </form>
+  </section>
+
+  <footer class="center"><span class="script"><span data-c="bride"></span> &amp; <span data-c="groom"></span></span><br><small>With love &amp; blessings</small></footer>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
